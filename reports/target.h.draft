@@ -1,0 +1,72 @@
+/*
+ * target.h 草稿 — fc-pcb-demo 最小飞控 (生成于阶段三, 未编译验证)
+ * MCU: STM32F405RGT6, 参考锚点: betaflight 4.3.2 MATEKF405/OMNIBUSF4/SPRACINGF4EVO
+ * 编译验证不在本demo范围; 仅供板子点亮后的固件接入起点
+ */
+#define TARGET_BOARD_NAME "FCPCBDEMO405"
+
+#define USE_TARGET_CONFIG
+
+// ---- 时钟/系统 ----
+#define I2C1_SCL_PIN PB6
+#define I2C1_SDA_PIN PB7
+
+// ---- UART ----
+#define USE_UART1
+#define UART1_TX_PIN PA9   // RC/ELRS
+#define UART1_RX_PIN PA10
+#define USE_UART2
+#define UART2_TX_PIN PA2
+#define UART2_RX_PIN PA3
+#define USE_UART3
+#define UART3_TX_PIN PC10
+#define UART3_RX_PIN PC11
+
+// ---- SPI1: ICM-42688-P ----
+#define USE_SPI
+#define USE_SPI1
+#define SPI1_SCK_PIN PA5
+#define SPI1_MISO_PIN PA6
+#define SPI1_MOSI_PIN PA7
+#define USE_GYRO_SPI_ICM42688P
+#define GYRO_1_CS_PIN PA4
+#define GYRO_1_EXTI_PIN PC3
+#define GYRO_1_ALIGN CW180_DEG
+
+// ---- I2C1: BMP390 (地址0x77, CSB->VDDIO) ----
+#define USE_I2C
+#define USE_I2C_DEVICE_1
+#define USE_BARO_BMP390  // 4.3: USE_BARO_BMP388 覆盖390, 以实际分支为准
+
+// ---- SPI2: W25Q128 黑匣子 ----
+#define USE_SPI2
+#define SPI2_SCK_PIN PB13
+#define SPI2_MISO_PIN PB14
+#define SPI2_MOSI_PIN PB15
+#define USE_FLASH_W25Q128
+#define FLASH_CS_PIN PB12
+
+// ---- 电机 TIM8 CH1-4 DShot600 ----
+#define USE_DSHOT
+#define MOTOR1_PIN PC6
+#define MOTOR2_PIN PC7
+#define MOTOR3_PIN PC8
+#define MOTOR4_PIN PC9
+
+// ---- ADC ----
+#define USE_ADC
+#define VBAT_ADC_PIN PC5        // 82k/10k, scaledefault = 1100 * 92 / 10 / 100 ≈ 待标定
+#define VBAT_SCALE_DEFAULT 1100 // 上电后用BF命令校准
+#define CURRENT_METER_ADC_PIN PC4
+#define CURRENT_METER_SCALE_DEFAULT 400 // 待按ESC标定
+
+// ---- LED / 蜂鸣器 / 按键 ----
+#define USE_LED_STRIP
+#define LED_STRIP_PIN PA15      // TIM2_CH1
+#define USE_BEEPER
+#define BEEPER_PIN PC13         // NPN驱动, 低电平导通
+#define BEEPER_INVERTED
+
+// ---- USB ----
+#define USE_VCP
+#define USB_DETECT_THRESHOLD 2.6 // 无VBUS检测脚, 由VCP自动
